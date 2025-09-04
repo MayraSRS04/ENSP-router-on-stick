@@ -1,0 +1,54 @@
+sysname LSW1
+vlan batch 10 to 11 20 to 21
+cluster enable
+ntdp enable
+ndp enable
+undo nap slave enable
+drop illegal-mac alarm
+diffserv domain default
+drop-profile default
+ip route-static 0.0.0.0 0.0.0.0 172.16.0.1
+stelnet server enable
+
+rsa peer-public-key 192.168.10.1
+rsa peer-public-key 172.16.0.1
+ssh client 192.168.10.1 assign rsa-key 192.168.10.1
+ssh client 172.16.0.1 assign rsa-key 172.16.0.1
+ssh client first-time enable
+
+vlan 10  description IT
+vlan 11  description ADMINISTRACION_EQUIPOS
+vlan 20  description GERENCIA
+vlan 21  description WIFI
+
+aaa
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default
+ domain default_admin
+
+local-user admin password simple admin
+local-user admin service-type http
+
+local-user mayra password cipher <encriptado>
+local-user mayra privilege level 3
+local-user mayra service-type ssh
+
+interface Vlanif11
+ ip address 172.16.0.100 255.255.255.0
+
+interface GigabitEthernet0/0/13
+interface GigabitEthernet0/0/14
+interface GigabitEthernet0/0/15
+ port link-type trunk
+ port trunk allow-pass vlan 10 to 11 20 to 21
+
+ssh user mayra
+ssh user mayra authentication-type password
+ssh user mayra service-type stelnet
+
+user-interface con 0
+user-interface vty 0 4
+ authentication-mode aaa
+ protocol inbound ssh
