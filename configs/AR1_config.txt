@@ -1,0 +1,42 @@
+aaa
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default
+ domain default_admin
+
+local-user admin password cipher <encriptado>
+local-user admin service-type http
+
+local-user mayra password cipher <encriptado>
+local-user mayra privilege level 3
+local-user mayra service-type ssh
+
+interface GigabitEthernet0/0/0.10
+ dot1q termination vid 10
+ ip address 192.168.10.1 255.255.255.0
+ arp broadcast enable
+
+interface GigabitEthernet0/0/0.11
+ dot1q termination vid 11
+ ip address 172.16.0.1 255.255.255.0
+ arp broadcast enable
+
+interface GigabitEthernet0/0/0.20
+ dot1q termination vid 20
+ ip address 10.0.0.1 255.255.255.0
+ arp broadcast enable
+
+interface GigabitEthernet0/0/0.21
+ dot1q termination vid 21
+ ip address 192.168.20.1 255.255.255.0
+ arp broadcast enable
+
+user-interface con 0
+ authentication-mode password
+
+user-interface vty 0 4
+ authentication-mode aaa
+ protocol inbound ssh
+
+user-interface vty 16 20
