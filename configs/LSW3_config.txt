@@ -1,0 +1,54 @@
+sysname LSW3
+vlan batch 10 to 11 20 to 21
+cluster enable
+ntdp enable
+ndp enable
+undo nap slave enable
+drop illegal-mac alarm
+diffserv domain default
+drop-profile default
+ip route-static 0.0.0.0 0.0.0.0 172.16.0.1
+stelnet server enable
+
+vlan 10  description IT
+vlan 11  description ADMINISTRACION_EQUIPOS
+vlan 20  description GERENCIA
+vlan 21  description WIFI
+
+aaa
+ authentication-scheme default
+ authorization-scheme default
+ accounting-scheme default
+ domain default
+ domain default_admin
+
+local-user admin password simple admin
+local-user admin service-type http
+
+local-user mayra password cipher <encriptado>
+local-user mayra privilege level 3
+local-user mayra service-type ssh
+
+interface Vlanif11
+ ip address 172.16.0.102 255.255.255.0
+
+interface GigabitEthernet0/0/1
+ port link-type access
+ port default vlan 21
+
+interface GigabitEthernet0/0/2
+ port link-type access
+ port default vlan 20
+
+interface GigabitEthernet0/0/13
+ port link-type trunk
+ port trunk allow-pass vlan 10 to 11 20 to 21
+
+ssh user mayra
+ssh user mayra authentication-type password
+ssh user mayra service-type stelnet
+
+user-interface con 0
+user-interface vty 0 4
+ authentication-mode aaa
+ protocol inbound ssh
